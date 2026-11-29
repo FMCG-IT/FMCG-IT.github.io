@@ -18,6 +18,7 @@ export default function RegularWork({me,team,onChange}:{me:Member;team:Member[];
  useEffect(()=>{let live=true;const load=()=>{void readRegularWork(applied.from||null,applied.to||null).then(d=>{if(live)setData(d)}).catch((e:Error)=>{if(live)setError(e.message)});};load();const timer=setInterval(load,60000);return()=>{live=false;clearInterval(timer)}},[applied]);
  async function save(payload:Record<string,unknown>,form?:HTMLFormElement){
   if(busy)return;
+  if(manager&&(payload.action==='delete'||(payload.action==='approve'&&data?.requests.some(r=>r.id===payload.request&&r.kind==='delete')))&&!confirm('Permanently delete this task, including all completion history and requests? This cannot be undone.'))return;
   setBusy(true);setError('');
   try{await writeRegularWork(payload);showSuccess(({add:'Task added successfully',complete:'Task completed successfully',approve:'Request approved successfully',reject:'Request rejected successfully',reason:'Reason submitted successfully',edit:manager?'Task updated successfully':'Edit request submitted successfully',delete:manager?'Task removed successfully':'Delete request submitted successfully',transfer:'Task transferred successfully'} as Record<string,string>)[String(payload.action)]??'Saved successfully');setAction(undefined);if(form){form.reset();setRepeat(0);}await refresh();onChange()}
   catch(e){setError(e instanceof Error?e.message:'Could not save regular work.')}

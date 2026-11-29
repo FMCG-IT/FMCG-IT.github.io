@@ -1,0 +1,27 @@
+ADMIN DELETE UPDATE
+
+1. Run 20261129_permanent_admin_delete.sql once in Supabase SQL Editor.
+   Requires the existing Ticketing database and previous project/regular-work/guest-ticket migrations.
+2. Upload this ZIP's src folder and index.html to your existing GitHub project and commit.
+
+Ticket: permanently removes ticket, comments, ticket events, ticket notifications,
+and linked employee/guest intake record (including its private tracking token).
+Project: permanently removes project, update history, notifications and reminder-read rows.
+Regular Work: manager Delete permanently removes the whole task, completion history
+and associated requests. Approving a member's delete request does the same.
+Members still request approval; the Overall IT Manager retains permanent-delete access.
+ICT Coverage Area: unused areas are physically removed by the existing function.
+Delete approval receipts for tickets/projects remain so the requester can see the outcome.
+Officer removal is DEACTIVATE: it disables access and transfers tickets, retaining the
+historical officer record. The interface now labels this accurately.
+No attachment upload feature exists in this source; this update does not delete arbitrary
+Supabase Storage objects or Auth user accounts.
+
+Deleted database row space can be reused after PostgreSQL cleanup; the reported disk size
+may not immediately decrease. This update does not run VACUUM FULL or erase backups.
+No existing data is deleted merely by applying the migration. Deletion only happens
+when the existing website action is used.
+
+Verified: TypeScript check, production build, isolated PostgreSQL-compatible database
+checks for dependent cleanup, approval flow, member authorization and migration reruns.
+Not applied to the live Supabase project; live website behavior not tested.

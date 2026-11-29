@@ -6,7 +6,7 @@ export default function DeleteItem({kind,id,manager,onDelete}:{kind:'ticket'|'pr
  const [busy,setBusy]=useState(false),[message,setMessage]=useState('');
  return <div className="delete-item">
   <button type="button" className="text-button danger" disabled={busy} onClick={async()=>{
-   if(!confirm(manager?`Permanently delete this ${kind}?`:`Request Manager approval to delete this ${kind}?`))return;
+   if(!confirm(manager?`Permanently delete this ${kind}, including its comments, history and notifications? This cannot be undone.`:`Request Manager approval to delete this ${kind}?`))return;
    setBusy(true);setMessage('');
    try{
     await writeDeleteAction({action:'delete',kind,target:String(id)});

@@ -499,3 +499,8 @@ form.validation-attempted :is(input,select,textarea):required:invalid{
 .auth-home-link{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px;border-radius:10px;color:inherit;text-decoration:none}
 .auth-home-link:hover{background:#eee8ff}
 .auth-home-link:focus-visible{outline:2px solid #7955cc}
+
+/* The Teams host controls its outer frame; app screens retain their existing layout. */
+.teams-host-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 16px;background:#f5f4ff;color:#30245e;border-bottom:1px solid #dcd8ef;font-size:13px;min-height:40px}
+.teams-host-bar>div{display:flex;align-items:center;gap:12px}.teams-host-bar .text-button{font-size:13px;min-height:30px}
+@media(max-width:600px){.teams-host-bar{padding:5px 10px;gap:4px}.teams-host-bar .text-button{padding:4px 8px}}

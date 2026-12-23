@@ -1,0 +1,61 @@
+IT DESK IN MICROSOFT TEAMS — INSTALLATION
+
+দুটি ZIP-এর কাজ আলাদা:
+1) it-desk-teams-website.zip = বর্তমান GitHub website-এর update
+2) it-desk-teams-app.zip = Teams-এ জমা দেওয়ার app package
+
+ধাপ ১ — Website update
+Website ZIP খুলে src, public, index.html, package.json ও package-lock.json
+বর্তমান GitHub repository-র একই জায়গায় upload/replace করে commit করুন।
+পুরোনো environment variables, Supabase settings ও deployment workflow রাখুন।
+নতুন Teams SDK dependency আছে, তাই package.json ও package-lock.json অবশ্যই দিতে হবে।
+নতুন SQL প্রয়োজন নেই। Supabase plan বা storage পরিবর্তন হবে না।
+
+GitHub Actions deployment সফল হওয়ার পরে খুলে দেখুন:
+https://fmcg-it.github.io/
+https://fmcg-it.github.io/it-desk-privacy.html
+https://fmcg-it.github.io/it-desk-terms.html
+
+Privacy ও internal-use page দুটি administrator দিয়ে review করিয়ে নিন।
+শুধু browser-এ ?teams=1 খুললে Teams handshake হবে না; সেটা install test নয়।
+সাধারণ browser-এ মূল website আগের মতো চলে, Teams SDK লোড করে না।
+
+ধাপ ২ — Teams package জমা
+Teams > Store / Apps > Manage your apps > Upload an app
+> Submit an app to your org
+এখানে it-desk-teams-app.zip দিন। ZIP unzip/repack করবেন না।
+Website source ZIP এখানে দেবেন না।
+
+ধাপ ৩ — Admin approval
+আপনার account-এ direct custom app upload নেই। IT admin-কে submission
+review/approve করে app আপনার account বা নির্ধারিত users-এর জন্য available করতে হবে।
+প্রথমে সীমিত pilot users-কে দিন। চাইলে পরে admin pin করে দিতে পারবেন।
+
+ধাপ ৪ — Teams-এর ভেতরে পরীক্ষা
+- Public support home, ticket create, confirmation, private tracking, My tickets
+- IT staff-এর আগের IT Desk email/password দিয়ে login/logout
+- Ticket list/search/filter, details, update ও cross-team transfer
+- Project, Regular Work, reports/Excel export, approvals ও delete permissions
+- Member/area management, fixed form actions, mobile layout
+- Teams desktop/web/mobile, এবং app বন্ধ করে আবার খুললে session behavior
+কোনো client-এ export/new-window feature সীমিত হলে উপরের Open in browser ব্যবহার করুন।
+ভিন্ন browser/Teams context-এ login আবার লাগতে পারে; guest My tickets-এর local
+tracking তালিকাও আলাদা হতে পারে। এটি account-based Microsoft SSO নয়।
+
+বর্তমান feature code ও database permission অপরিবর্তিত। Teams context দিয়ে user
+role দেওয়া হয় না। Teams chat/Activity notification বা Microsoft SSO এই package-এ
+যোগ হয়নি; website-এর existing notification ও login ব্যবস্থাই ব্যবহার হয়।
+
+App identity: d3b67276-dd30-4b5a-9097-5e669f391024
+Version: 1.0.0
+পরে একই app update করতে একই ID রেখে version বাড়াতে হবে।
+
+Validation completed:
+- TypeScript check and production build
+- Official Teams v1.24 manifest schema validation
+- Color icon 192x192; transparent white outline icon 32x32
+- Automated Teams initialization, deduplication, failure/retry, timeout and
+  browser-fallback checks; authentication query parameters are not forwarded
+- Policy pages included in production output
+No live GitHub changes, admin submission or in-Teams end-to-end test performed.
+Local browser visual preview could not run in this execution environment.

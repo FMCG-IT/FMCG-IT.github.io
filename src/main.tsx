@@ -1,3 +1,4 @@
+import TeamsFrame from './teams-frame';
 import SupportHome from './support-home';
 import StaffRequest from './staff-request';
 import GuestTickets from './guest-tickets';
@@ -133,4 +134,4 @@ document.addEventListener('invalid',event=>{
 document.addEventListener('reset',event=>{
  if(event.target instanceof HTMLFormElement)event.target.classList.remove('validation-attempted');
 });
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(<><TeamsFrame/><App/></>);
